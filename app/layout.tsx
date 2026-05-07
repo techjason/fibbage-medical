@@ -22,7 +22,7 @@ const mono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Medical Fibbage",
+  title: "Malpractice",
   description: "A realtime medical bluffing party game.",
 };
 

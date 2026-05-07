@@ -106,10 +106,10 @@ export function HostGame() {
         <header className="flex flex-wrap items-center justify-between gap-4 rounded-[2rem] border-4 border-[#4a2f00] bg-[#241805] px-5 py-4 text-[var(--cream)] shadow-[0_9px_0_#4a2f00]">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.45em] text-yellow-300">
-              Birthday Party Edition
+              JASON EDITION MADE BY JASON
             </p>
             <h1 className="display-font mt-2 text-4xl leading-none sm:text-6xl">
-              Medical Fibbage
+              Malpractice
             </h1>
           </div>
           <button

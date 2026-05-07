@@ -156,7 +156,7 @@ export function PlayerGame() {
           onSubmit={handleJoin}
         >
           <p className="text-sm font-black uppercase tracking-[0.35em] text-[var(--hot-green-dark)]">
-            Medical Fibbage
+            Malpractice
           </p>
           <h1 className="display-font mt-4 text-4xl leading-none">Join the game</h1>
           <label className="mt-8 block text-sm font-black uppercase tracking-widest text-[#5c3b00]">
