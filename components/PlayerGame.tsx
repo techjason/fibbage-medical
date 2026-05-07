@@ -1,0 +1,299 @@
+"use client";
+
+import { useMutation, useQuery } from "convex/react";
+import type { FunctionReturnType } from "convex/server";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { api } from "@/convex/_generated/api";
+import type { Id } from "@/convex/_generated/dataModel";
+
+const playerIdStorageKey = "medical-fibbage-player-id";
+const playerNameStorageKey = "medical-fibbage-player-name";
+
+type PlayerState = FunctionReturnType<typeof api.game.getPlayerState>;
+
+function makePlayerId() {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return crypto.randomUUID();
+  }
+  return `player-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function PlayerShell({ children }: { children: React.ReactNode }) {
+  return (
+    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#155e75,_transparent_35%),linear-gradient(160deg,_#020617,_#111827_55%,_#312e81)] px-4 py-5 text-white">
+      <div className="mx-auto max-w-md">{children}</div>
+    </main>
+  );
+}
+
+function ScoreStrip({ state }: { state: PlayerState }) {
+  if (!state.player) {
+    return null;
+  }
+
+  return (
+    <div className="mb-5 rounded-3xl border border-white/10 bg-white/10 p-4">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-200">
+            {state.player.name}
+          </p>
+          <p className="text-sm text-slate-300">
+            Round {state.game.roundNumber} · {state.game.promptIndex + 1}/
+            {state.game.totalPrompts}
+          </p>
+        </div>
+        <p className="text-3xl font-black text-fuchsia-200">{state.player.score}</p>
+      </div>
+      {state.player.isSpectator ? (
+        <p className="mt-3 rounded-2xl bg-amber-300/20 px-3 py-2 text-sm font-semibold text-amber-100">
+          You joined after the game started, so you are watching this one.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+export function PlayerGame() {
+  const searchParams = useSearchParams();
+  const rawGameId = searchParams.get("game");
+  const gameId = rawGameId ? (rawGameId as Id<"games">) : null;
+  const [clientPlayerId, setClientPlayerId] = useState("");
+  const [name, setName] = useState("");
+  const [lie, setLie] = useState("");
+  const [error, setError] = useState("");
+  const joinGame = useMutation(api.game.joinGame);
+  const submitLie = useMutation(api.game.submitLie);
+  const castVote = useMutation(api.game.castVote);
+  const state = useQuery(
+    api.game.getPlayerState,
+    gameId && clientPlayerId ? { gameId, clientPlayerId } : "skip",
+  );
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      let storedPlayerId = window.localStorage.getItem(playerIdStorageKey);
+      if (!storedPlayerId) {
+        storedPlayerId = makePlayerId();
+        window.localStorage.setItem(playerIdStorageKey, storedPlayerId);
+      }
+      setClientPlayerId(storedPlayerId);
+      setName(window.localStorage.getItem(playerNameStorageKey) ?? "");
+    });
+  }, []);
+
+  async function handleJoin(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!gameId || !clientPlayerId) {
+      return;
+    }
+
+    setError("");
+    try {
+      await joinGame({ gameId, clientPlayerId, name });
+      window.localStorage.setItem(playerNameStorageKey, name);
+    } catch (caughtError) {
+      setError(caughtError instanceof Error ? caughtError.message : "Could not join.");
+    }
+  }
+
+  async function handleSubmitLie(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!gameId || !clientPlayerId) {
+      return;
+    }
+
+    setError("");
+    try {
+      await submitLie({ gameId, clientPlayerId, text: lie });
+    } catch (caughtError) {
+      setError(caughtError instanceof Error ? caughtError.message : "Could not submit lie.");
+    }
+  }
+
+  async function handleVote(choiceId: Id<"choices">) {
+    if (!gameId || !clientPlayerId) {
+      return;
+    }
+
+    setError("");
+    try {
+      await castVote({ gameId, clientPlayerId, choiceId });
+    } catch (caughtError) {
+      setError(caughtError instanceof Error ? caughtError.message : "Could not vote.");
+    }
+  }
+
+  if (!gameId) {
+    return (
+      <PlayerShell>
+        <div className="rounded-3xl border border-white/10 bg-white/10 p-6">
+          <h1 className="text-3xl font-black">Missing game link</h1>
+          <p className="mt-3 text-slate-200">Scan the QR code on the host screen to join.</p>
+        </div>
+      </PlayerShell>
+    );
+  }
+
+  if (!clientPlayerId || !state) {
+    return (
+      <PlayerShell>
+        <p className="rounded-3xl bg-white/10 p-6 text-center text-xl font-bold">
+          Loading game...
+        </p>
+      </PlayerShell>
+    );
+  }
+
+  if (!state.player) {
+    return (
+      <PlayerShell>
+        <form
+          className="mt-16 rounded-[2rem] border border-white/10 bg-white/10 p-6 shadow-2xl"
+          onSubmit={handleJoin}
+        >
+          <p className="text-sm font-bold uppercase tracking-[0.35em] text-cyan-200">
+            Medical Fibbage
+          </p>
+          <h1 className="mt-4 text-4xl font-black">Join the game</h1>
+          <label className="mt-8 block text-sm font-bold uppercase tracking-widest text-slate-300">
+            Display name
+            <input
+              className="mt-3 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-4 text-xl font-bold text-white outline-none ring-cyan-300 transition focus:ring-4"
+              maxLength={24}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Dr. Birthday"
+              value={name}
+            />
+          </label>
+          {error ? <p className="mt-4 rounded-2xl bg-red-500/20 p-3 text-red-100">{error}</p> : null}
+          <button
+            className="mt-6 w-full rounded-full bg-cyan-300 px-6 py-4 text-xl font-black text-slate-950"
+            type="submit"
+          >
+            Join
+          </button>
+        </form>
+      </PlayerShell>
+    );
+  }
+
+  return (
+    <PlayerShell>
+      <ScoreStrip state={state} />
+
+      {error ? <p className="mb-4 rounded-2xl bg-red-500/20 p-3 text-red-100">{error}</p> : null}
+
+      {state.game.phase === "lobby" ? (
+        <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
+          <h1 className="text-4xl font-black">You&apos;re in.</h1>
+          <p className="mt-3 text-slate-200">Watch the big screen. The host will start soon.</p>
+          <div className="mt-6 grid gap-2">
+            {state.players.map((player) => (
+              <div className="rounded-2xl bg-black/20 px-4 py-3 font-bold" key={player._id}>
+                {player.name}
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {state.game.phase === "submitting" && state.prompt ? (
+        <form
+          className="rounded-[2rem] border border-white/10 bg-white/10 p-6"
+          onSubmit={handleSubmitLie}
+        >
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-200">
+            {state.prompt.category}
+          </p>
+          <h1 className="mt-4 text-3xl font-black leading-tight">{state.prompt.question}</h1>
+          {state.hasSubmitted ? (
+            <div className="mt-6 rounded-2xl bg-emerald-300/20 p-4 text-emerald-100">
+              Lie submitted: <span className="font-black">{state.submittedText}</span>
+            </div>
+          ) : (
+            <>
+              <textarea
+                className="mt-6 min-h-32 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-4 text-xl font-bold text-white outline-none ring-cyan-300 transition focus:ring-4"
+                maxLength={80}
+                onChange={(event) => setLie(event.target.value)}
+                placeholder="Make up a plausible medical lie..."
+                value={lie}
+              />
+              <button
+                className="mt-5 w-full rounded-full bg-fuchsia-300 px-6 py-4 text-xl font-black text-slate-950"
+                type="submit"
+              >
+                Submit Lie
+              </button>
+            </>
+          )}
+        </form>
+      ) : null}
+
+      {state.game.phase === "voting" ? (
+        <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
+          <h1 className="text-3xl font-black">Pick the truth.</h1>
+          <div className="mt-5 grid gap-3">
+            {state.choices.map((choice) => (
+              <button
+                className={`rounded-2xl border px-4 py-4 text-left text-xl font-black transition ${
+                  state.votedChoiceId === choice._id
+                    ? "border-cyan-200 bg-cyan-300 text-slate-950"
+                    : "border-white/10 bg-black/25"
+                } ${choice.isOwnLie ? "opacity-40" : ""}`}
+                disabled={choice.isOwnLie}
+                key={choice._id}
+                onClick={() => handleVote(choice._id)}
+                type="button"
+              >
+                {choice.text}
+                {choice.isOwnLie ? (
+                  <span className="mt-1 block text-sm font-bold uppercase tracking-widest">
+                    Your lie
+                  </span>
+                ) : null}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {(state.game.phase === "reveal" || state.game.phase === "leaderboard") ? (
+        <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
+          <h1 className="text-3xl font-black">Reveal time.</h1>
+          {state.prompt?.truth ? (
+            <div className="mt-5 rounded-2xl bg-emerald-300 p-4 text-slate-950">
+              <p className="text-sm font-black uppercase tracking-widest">Truth</p>
+              <p className="text-3xl font-black">{state.prompt.truth}</p>
+              <p className="mt-2 font-semibold">{state.prompt.explanation}</p>
+            </div>
+          ) : null}
+          <p className="mt-5 text-slate-200">Watch the host screen for who fooled whom.</p>
+        </div>
+      ) : null}
+
+      {state.game.phase === "gameOver" ? (
+        <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
+          <h1 className="text-4xl font-black">Game over.</h1>
+          <div className="mt-6 grid gap-3">
+            {[...state.players]
+              .sort((a, b) => b.score - a.score)
+              .map((player, index) => (
+                <div
+                  className="flex items-center justify-between rounded-2xl bg-black/20 px-4 py-3"
+                  key={player._id}
+                >
+                  <span className="font-bold">
+                    {index + 1}. {player.name}
+                  </span>
+                  <span className="font-black text-cyan-200">{player.score}</span>
+                </div>
+              ))}
+          </div>
+        </div>
+      ) : null}
+    </PlayerShell>
+  );
+}
