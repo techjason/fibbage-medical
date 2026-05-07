@@ -34,21 +34,21 @@ function Leaderboard({ players }: { players: HostState["players"] }) {
     <div className="grid gap-3">
       {rankedPlayers.map((player, index) => (
         <div
-          className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/10 px-5 py-4"
+          className="answer-tile flex items-center justify-between rounded-3xl px-5 py-4"
           key={player._id}
         >
           <div className="flex items-center gap-4">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-cyan-300 font-black text-slate-950">
+            <span className="display-font flex h-11 w-11 items-center justify-center rounded-full bg-[var(--hot-green)] text-xl text-white shadow-[0_4px_0_#0e6f1d]">
               {index + 1}
             </span>
-            <span className="text-2xl font-bold">{player.name}</span>
+            <span className="text-2xl font-black uppercase tracking-tight">{player.name}</span>
             {player.isSpectator ? (
-              <span className="rounded-full bg-amber-300/20 px-3 py-1 text-xs font-bold uppercase tracking-widest text-amber-200">
+              <span className="rounded-full bg-black px-3 py-1 text-xs font-black uppercase tracking-widest text-yellow-200">
                 spectator
               </span>
             ) : null}
           </div>
-          <span className="text-3xl font-black text-fuchsia-200">{player.score}</span>
+          <span className="display-font text-3xl text-[var(--hot-green-dark)]">{player.score}</span>
         </div>
       ))}
     </div>
@@ -101,19 +101,19 @@ export function HostGame() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,_#164e63,_transparent_35%),linear-gradient(135deg,_#020617,_#111827_45%,_#312e81)] px-6 py-6 text-white">
-      <div className="mx-auto flex min-h-[calc(100vh-3rem)] max-w-7xl flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+    <main className="showtime-bg game-shell min-h-screen overflow-hidden px-4 py-5 text-[var(--ink)] sm:px-6">
+      <div className="mx-auto flex min-h-[calc(100vh-2.5rem)] max-w-7xl flex-col">
+        <header className="flex flex-wrap items-center justify-between gap-4 rounded-[2rem] border-4 border-[#4a2f00] bg-[#241805] px-5 py-4 text-[var(--cream)] shadow-[0_9px_0_#4a2f00]">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.45em] text-cyan-300">
+            <p className="text-sm font-black uppercase tracking-[0.45em] text-yellow-300">
               Birthday Party Edition
             </p>
-            <h1 className="mt-2 text-5xl font-black tracking-tight sm:text-7xl">
+            <h1 className="display-font mt-2 text-4xl leading-none sm:text-6xl">
               Medical Fibbage
             </h1>
           </div>
           <button
-            className="rounded-full border border-white/15 bg-white/10 px-5 py-3 text-sm font-bold uppercase tracking-widest text-white transition hover:bg-white/20"
+            className="game-button rounded-full px-5 py-3 text-sm font-black tracking-widest"
             onClick={handleCreateGame}
             type="button"
           >
@@ -123,15 +123,19 @@ export function HostGame() {
 
         {!gameId ? (
           <section className="grid flex-1 place-items-center py-16 text-center">
-            <div className="max-w-3xl">
-              <p className="text-xl font-semibold text-cyan-200">No room code. No accounts.</p>
-              <h2 className="mt-5 text-6xl font-black">Create tonight&apos;s game.</h2>
-              <p className="mx-auto mt-6 max-w-2xl text-xl text-slate-200">
+            <div className="host-board max-w-4xl -rotate-1 rounded-[2.5rem] px-8 py-12">
+              <p className="text-xl font-black uppercase tracking-[0.25em] text-yellow-300">
+                No room code. No accounts.
+              </p>
+              <h2 className="display-font mt-5 text-5xl leading-none sm:text-7xl">
+                Create tonight&apos;s game.
+              </h2>
+              <p className="mx-auto mt-6 max-w-2xl text-xl font-extrabold text-yellow-50">
                 Players join from their phones with one link, write fake medical answers, and try
                 to spot the obscure truth.
               </p>
               <button
-                className="mt-10 rounded-full bg-cyan-300 px-9 py-4 text-xl font-black text-slate-950 shadow-xl shadow-cyan-950/40 transition hover:bg-cyan-200"
+                className="game-button mt-10 rounded-full px-9 py-4 text-xl font-black tracking-widest"
                 onClick={handleCreateGame}
                 type="button"
               >
@@ -142,24 +146,26 @@ export function HostGame() {
         ) : null}
 
         {gameId && !state ? (
-          <section className="grid flex-1 place-items-center text-2xl font-bold text-cyan-100">
-            Loading realtime game...
+          <section className="grid flex-1 place-items-center text-center">
+            <p className="host-board display-font rounded-[2rem] px-8 py-6 text-2xl">
+              Loading realtime game...
+            </p>
           </section>
         ) : null}
 
         {state ? (
-          <section className="grid flex-1 gap-6 py-6 lg:grid-cols-[1.3fr_0.7fr]">
-            <div className="rounded-[2rem] border border-white/10 bg-black/25 p-6 shadow-2xl">
+          <section className="grid flex-1 gap-6 py-6 lg:grid-cols-[1.35fr_0.65fr]">
+            <div className="host-board -rotate-1 rounded-[2.5rem] p-4 sm:p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.35em] text-fuchsia-200">
+                  <p className="text-sm font-black uppercase tracking-[0.35em] text-yellow-300">
                     Round {state.game.roundNumber} · Prompt {state.game.promptIndex + 1}/
                     {state.game.totalPrompts}
                   </p>
                 </div>
                 {state.game.phase !== "gameOver" ? (
                   <button
-                    className="rounded-full bg-fuchsia-300 px-7 py-4 text-lg font-black text-slate-950 shadow-lg shadow-fuchsia-950/30 transition hover:bg-fuchsia-200"
+                    className="game-button rounded-full px-7 py-4 text-lg font-black tracking-widest"
                     onClick={handleAdvance}
                     type="button"
                   >
@@ -170,18 +176,18 @@ export function HostGame() {
 
               {state.game.phase === "lobby" ? (
                 <div className="mt-8 grid gap-6 xl:grid-cols-[320px_1fr]">
-                  <div className="rounded-3xl bg-white p-4">
+                  <div className="rounded-[2rem] border-4 border-yellow-200 bg-white p-4 shadow-[0_8px_0_#805500]">
                     {qrUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img alt="Phone join QR code" className="h-full w-full" src={qrUrl} />
                     ) : null}
                   </div>
                   <div className="flex flex-col justify-center">
-                    <p className="text-2xl font-bold text-cyan-100">Join on your phone:</p>
-                    <p className="mt-3 break-all rounded-2xl bg-white/10 p-4 font-mono text-xl text-white">
+                    <p className="display-font text-3xl text-yellow-100">Join on your phone:</p>
+                    <p className="mt-3 break-all rounded-2xl border-2 border-yellow-200/60 bg-yellow-200 p-4 font-mono text-lg font-bold text-[var(--ink)]">
                       {joinLink}
                     </p>
-                    <p className="mt-5 text-lg text-slate-300">
+                    <p className="mt-5 text-lg font-extrabold text-yellow-50">
                       Fibbage works best with 4+ players, but this build will let you start once
                       your group is ready.
                     </p>
@@ -191,18 +197,18 @@ export function HostGame() {
 
               {state.prompt && state.game.phase !== "leaderboard" && state.game.phase !== "gameOver" ? (
                 <div className="mt-8">
-                  <p className="text-4xl font-black leading-tight sm:text-6xl">
+                  <p className="display-font text-3xl leading-tight text-[var(--cream)] drop-shadow-[0_4px_0_rgba(0,0,0,0.65)] sm:text-5xl">
                     {state.prompt.question}
                   </p>
                 </div>
               ) : null}
 
               {state.game.phase === "submitting" ? (
-                <div className="mt-10 rounded-3xl border border-cyan-200/20 bg-cyan-300/10 p-6">
-                  <p className="text-3xl font-black">
+                <div className="phase-ribbon mt-10 rounded-3xl px-6 py-5">
+                  <p className="display-font text-3xl">
                     {state.progress.submitted}/{state.progress.total} lies submitted
                   </p>
-                  <p className="mt-2 text-slate-300">
+                  <p className="mt-2 text-lg font-black text-green-50">
                     Waiting on phones. Open voting when you want to keep the party moving.
                   </p>
                 </div>
@@ -212,14 +218,14 @@ export function HostGame() {
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
                   {state.choices.map((choice) => (
                     <div
-                      className="rounded-3xl border border-white/10 bg-white/10 p-5 text-2xl font-black"
+                      className="answer-tile rounded-3xl p-5 text-center text-2xl font-black uppercase tracking-tight"
                       key={choice._id}
                     >
                       {choice.text}
                     </div>
                   ))}
-                  <div className="sm:col-span-2 rounded-3xl border border-fuchsia-200/20 bg-fuchsia-300/10 p-5">
-                    <p className="text-3xl font-black">
+                  <div className="phase-ribbon rounded-3xl p-5 sm:col-span-2">
+                    <p className="display-font text-3xl">
                       {state.progress.voted}/{state.progress.total} votes locked
                     </p>
                   </div>
@@ -228,30 +234,30 @@ export function HostGame() {
 
               {state.game.phase === "reveal" && state.prompt ? (
                 <div className="mt-8">
-                  <div className="rounded-3xl bg-emerald-300 p-6 text-slate-950">
-                    <p className="text-sm font-black uppercase tracking-[0.35em]">
+                  <div className="phase-ribbon rounded-3xl p-6">
+                    <p className="text-sm font-black uppercase tracking-[0.35em] text-green-50">
                       The medical truth
                     </p>
-                    <p className="mt-2 text-5xl font-black">{state.prompt.truth}</p>
-                    <p className="mt-4 text-xl font-semibold">{state.prompt.explanation}</p>
+                    <p className="display-font mt-2 text-5xl">{state.prompt.truth}</p>
+                    <p className="mt-4 text-xl font-black text-green-50">{state.prompt.explanation}</p>
                   </div>
                   <div className="mt-6 grid gap-4">
                     {state.choices.map((choice) => (
                       <div
-                        className={`rounded-3xl border p-5 ${
+                        className={`rounded-3xl p-5 ${
                           choice.isTruth
-                            ? "border-emerald-200 bg-emerald-300/20"
-                            : "border-white/10 bg-white/10"
+                            ? "phase-ribbon"
+                            : "answer-tile"
                         }`}
                         key={choice._id}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <p className="text-3xl font-black">{choice.text}</p>
-                          <p className="rounded-full bg-black/30 px-4 py-2 text-sm font-bold uppercase tracking-widest">
+                          <p className="text-3xl font-black uppercase tracking-tight">{choice.text}</p>
+                          <p className="rounded-full bg-black px-4 py-2 text-sm font-black uppercase tracking-widest text-yellow-100">
                             {choice.isTruth ? "Truth" : choice.ownerName ?? "House lie"}
                           </p>
                         </div>
-                        <p className="mt-3 text-lg text-slate-200">
+                        <p className="mt-3 text-lg font-extrabold">
                           Picked by:{" "}
                           {choice.voterNames.length > 0 ? choice.voterNames.join(", ") : "nobody"}
                         </p>
@@ -268,21 +274,21 @@ export function HostGame() {
               ) : null}
             </div>
 
-            <aside className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
-              <h3 className="text-2xl font-black">Players</h3>
+            <aside className="rotate-1 rounded-[2rem] border-4 border-[#4a2f00] bg-[#fff5a4] p-6 shadow-[0_10px_0_#4a2f00]">
+              <h3 className="display-font text-2xl text-[#241805]">Players</h3>
               <div className="mt-5 grid gap-3">
                 {state.players.length === 0 ? (
-                  <p className="rounded-2xl bg-black/20 p-4 text-slate-300">
+                  <p className="rounded-2xl bg-[#241805] p-4 font-black text-yellow-100">
                     Waiting for phones to join.
                   </p>
                 ) : (
                   state.players.map((player) => (
                     <div
-                      className="flex items-center justify-between rounded-2xl bg-black/20 px-4 py-3"
+                      className="flex items-center justify-between rounded-2xl border-2 border-[#4a2f00] bg-white px-4 py-3 shadow-[0_4px_0_#c98716]"
                       key={player._id}
                     >
-                      <span className="font-bold">{player.name}</span>
-                      <span className="font-black text-cyan-200">{player.score}</span>
+                      <span className="font-black uppercase tracking-tight">{player.name}</span>
+                      <span className="display-font text-[var(--hot-green-dark)]">{player.score}</span>
                     </div>
                   ))
                 )}
