@@ -4,6 +4,7 @@ import { useMutation, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { CountdownTimer } from "@/components/CountdownTimer";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 
@@ -214,6 +215,11 @@ export function PlayerGame() {
           onSubmit={handleSubmitLie}
         >
           <h1 className="display-font text-2xl leading-tight">{state.prompt.question}</h1>
+          <CountdownTimer
+            className="phase-ribbon mt-5 rounded-2xl p-4 text-center"
+            endsAt={state.game.phaseEndsAt}
+            label="Submit before"
+          />
           {state.hasSubmitted ? (
             <div className="phase-ribbon mt-6 rounded-2xl p-4">
               Lie submitted: <span className="font-black">{state.submittedText}</span>

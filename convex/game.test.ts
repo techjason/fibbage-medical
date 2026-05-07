@@ -160,6 +160,14 @@ describe("medical fibbage game flow", () => {
     ).rejects.toThrow("Too close to the truth");
   });
 
+  test("starts submission rounds with a two minute timer", async () => {
+    const { t, gameId } = await createStartedGame();
+    const hostState = await t.query(api.game.getHostState, { gameId });
+
+    expect(hostState.game.phase).toBe("submitting");
+    expect(hostState.game.phaseEndsAt).toBe(hostState.game.phaseStartedAt + 120000);
+  });
+
   test("prevents voting for your own lie and scores truth picks plus fooled players", async () => {
     const { t, gameId } = await createStartedGame();
 

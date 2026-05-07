@@ -3,6 +3,7 @@
 import { useMutation, useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
 import { useEffect, useMemo, useState } from "react";
+import { CountdownTimer } from "@/components/CountdownTimer";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 
@@ -204,13 +205,20 @@ export function HostGame() {
               ) : null}
 
               {state.game.phase === "submitting" ? (
-                <div className="phase-ribbon mt-10 rounded-3xl px-6 py-5">
-                  <p className="display-font text-3xl">
-                    {state.progress.submitted}/{state.progress.total} lies submitted
-                  </p>
-                  <p className="mt-2 text-lg font-black text-green-50">
-                    Waiting on phones. Open voting when you want to keep the party moving.
-                  </p>
+                <div className="phase-ribbon mt-10 flex flex-wrap items-center justify-between gap-5 rounded-3xl px-6 py-5">
+                  <div>
+                    <p className="display-font text-3xl">
+                      {state.progress.submitted}/{state.progress.total} lies submitted
+                    </p>
+                    <p className="mt-2 text-lg font-black text-green-50">
+                      Waiting on phones. Open voting when you want to keep the party moving.
+                    </p>
+                  </div>
+                  <CountdownTimer
+                    className="rounded-2xl bg-black/25 px-5 py-3 text-center text-white"
+                    endsAt={state.game.phaseEndsAt}
+                    label="Submission timer"
+                  />
                 </div>
               ) : null}
 

@@ -4,6 +4,8 @@ import type { Doc, Id } from "./_generated/dataModel";
 
 const NORMAL_PROMPTS_PER_ROUND = 3;
 const PROMPTS_PER_GAME = 7;
+const SUBMISSION_DURATION_MS = 120000;
+const VOTING_DURATION_MS = 60000;
 
 const fallbackLies = [
   "the splenic wink",
@@ -840,7 +842,7 @@ export const startGame = mutation({
       roundNumber: roundNumberForIndex(0, game.promptOrder.length),
       currentPromptId: game.promptOrder[0],
       phaseStartedAt: now,
-      phaseEndsAt: now + 90000,
+      phaseEndsAt: now + SUBMISSION_DURATION_MS,
       updatedAt: now,
     });
   },
@@ -864,7 +866,7 @@ export const advancePhase = mutation({
         roundNumber: roundNumberForIndex(0, game.promptOrder.length),
         currentPromptId: game.promptOrder[0],
         phaseStartedAt: now,
-        phaseEndsAt: now + 90000,
+        phaseEndsAt: now + SUBMISSION_DURATION_MS,
         updatedAt: now,
       });
       return;
@@ -880,7 +882,7 @@ export const advancePhase = mutation({
       await ctx.db.patch(args.gameId, {
         phase: "voting",
         phaseStartedAt: now,
-        phaseEndsAt: now + 60000,
+        phaseEndsAt: now + VOTING_DURATION_MS,
         updatedAt: now,
       });
       return;
@@ -925,7 +927,7 @@ export const advancePhase = mutation({
         roundNumber: roundNumberForIndex(nextPromptIndex, game.promptOrder.length),
         currentPromptId: game.promptOrder[nextPromptIndex],
         phaseStartedAt: now,
-        phaseEndsAt: now + 90000,
+        phaseEndsAt: now + SUBMISSION_DURATION_MS,
         updatedAt: now,
       });
       return;
