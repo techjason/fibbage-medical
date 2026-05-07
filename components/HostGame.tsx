@@ -8,25 +8,6 @@ import type { Id } from "@/convex/_generated/dataModel";
 
 const hostGameStorageKey = "medical-fibbage-host-game-id";
 
-function phaseTitle(phase: string) {
-  switch (phase) {
-    case "lobby":
-      return "Lobby";
-    case "submitting":
-      return "Write Your Lies";
-    case "voting":
-      return "Find the Truth";
-    case "reveal":
-      return "The Reveal";
-    case "leaderboard":
-      return "Scores";
-    case "gameOver":
-      return "Final Results";
-    default:
-      return "Medical Fibbage";
-  }
-}
-
 function nextActionLabel(phase: string) {
   switch (phase) {
     case "lobby":
@@ -175,7 +156,6 @@ export function HostGame() {
                     Round {state.game.roundNumber} · Prompt {state.game.promptIndex + 1}/
                     {state.game.totalPrompts}
                   </p>
-                  <h2 className="mt-2 text-5xl font-black">{phaseTitle(state.game.phase)}</h2>
                 </div>
                 {state.game.phase !== "gameOver" ? (
                   <button
@@ -211,10 +191,7 @@ export function HostGame() {
 
               {state.prompt && state.game.phase !== "leaderboard" && state.game.phase !== "gameOver" ? (
                 <div className="mt-8">
-                  <p className="text-lg font-bold uppercase tracking-[0.3em] text-cyan-200">
-                    {state.prompt.category}
-                  </p>
-                  <p className="mt-4 text-4xl font-black leading-tight sm:text-6xl">
+                  <p className="text-4xl font-black leading-tight sm:text-6xl">
                     {state.prompt.question}
                   </p>
                 </div>

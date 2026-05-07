@@ -204,10 +204,7 @@ export function PlayerGame() {
           className="rounded-[2rem] border border-white/10 bg-white/10 p-6"
           onSubmit={handleSubmitLie}
         >
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-cyan-200">
-            {state.prompt.category}
-          </p>
-          <h1 className="mt-4 text-3xl font-black leading-tight">{state.prompt.question}</h1>
+          <h1 className="text-3xl font-black leading-tight">{state.prompt.question}</h1>
           {state.hasSubmitted ? (
             <div className="mt-6 rounded-2xl bg-emerald-300/20 p-4 text-emerald-100">
               Lie submitted: <span className="font-black">{state.submittedText}</span>
