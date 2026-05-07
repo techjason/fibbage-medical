@@ -19,7 +19,6 @@ const fallbackLies = [
 const seedPrompts = [
   {
     key: "luxatio-erecta",
-    category: "Orthopedic Spells",
     question:
       "Inferior shoulder dislocation can often be described as a Harry Potter spell ____.",
     truth: "luxatio erecta",
@@ -30,60 +29,22 @@ const seedPrompts = [
     isFinal: false,
   },
   {
-    key: "maple-syrup-urine",
-    category: "Forbidden Fluids",
-    question:
-      "A rare metabolic disorder can make a patient's urine smell like ____.",
-    truth: "maple syrup",
-    acceptedAliases: ["maple syrup", "maple-syrup"],
-    explanation:
-      "Maple syrup urine disease is named for the sweet odor caused by branched-chain amino acid buildup.",
-    difficulty: 1,
-    isFinal: false,
-  },
-  {
     key: "alien-hand",
-    category: "Neurology Is Haunted",
     question:
-      "In a bizarre neurologic syndrome, a limb may seem to act on its own, giving rise to ____ syndrome.",
-    truth: "alien hand",
-    acceptedAliases: ["alien hand", "alien hand syndrome"],
+      "Alien hand syndrome describes people whose ____.",
+    truth: "hand acts on its own",
+    acceptedAliases: ["hand acts on its own", "limb acts on its own", "arm acts on its own", "hand moves by itself", "limb moves by itself", "arm moves by itself", "limb", "hand", "arm", "body part", "alien hand", "alien hand syndrome"],
     explanation:
       "Alien hand syndrome can follow corpus callosum or frontal lesions and makes a limb feel autonomous.",
     difficulty: 1,
     isFinal: false,
   },
   {
-    key: "brugadas-sign",
-    category: "Cardiology Curses",
-    question:
-      "A coved ST elevation in V1-V3 that can predict sudden death is a clue to ____ syndrome.",
-    truth: "Brugada",
-    acceptedAliases: ["brugada", "brugada syndrome"],
-    explanation:
-      "Brugada syndrome is a sodium-channel disorder associated with ventricular arrhythmias and sudden cardiac death.",
-    difficulty: 2,
-    isFinal: false,
-  },
-  {
-    key: "blue-man",
-    category: "Dermatology Paint Samples",
-    question:
-      "Long-term silver exposure can turn skin a slate-blue color, a condition called ____.",
-    truth: "argyria",
-    acceptedAliases: ["argyria"],
-    explanation:
-      "Argyria is silver deposition in tissue, classically causing blue-gray discoloration.",
-    difficulty: 2,
-    isFinal: false,
-  },
-  {
     key: "werewolf-syndrome",
-    category: "Monster Manual Medicine",
     question:
-      "Excessive hair growth over the body has the excellent nickname ____ syndrome.",
-    truth: "werewolf",
-    acceptedAliases: ["werewolf", "werewolf syndrome", "hypertrichosis"],
+      "Werewolf syndrome is ____.",
+    truth: "hair growth",
+    acceptedAliases: ["hair growth", "body hair", "hair", "hairiness", "excessive hair", "excess hair", "hypertrichosis"],
     explanation:
       "Hypertrichosis is sometimes called werewolf syndrome because of generalized excessive hair growth.",
     difficulty: 1,
@@ -91,35 +52,22 @@ const seedPrompts = [
   },
   {
     key: "walking-corpse",
-    category: "Psychiatry After Midnight",
     question:
-      "A delusion that you are dead, missing organs, or do not exist is known as ____ syndrome.",
-    truth: "Cotard",
-    acceptedAliases: ["cotard", "cotard syndrome", "cotard's syndrome"],
+      "Cotard syndrome is ____.",
+    truth: "believing you're dead",
+    acceptedAliases: ["believing you're dead", "believing you are dead", "thinking you're dead", "thinking you are dead", "dead", "already dead", "a corpse", "missing organs", "do not exist", "nonexistent", "not real", "cotard", "cotard syndrome", "cotard's syndrome"],
     explanation:
       "Cotard syndrome is a nihilistic delusion involving death, nonexistence, or bodily absence.",
     difficulty: 2,
     isFinal: false,
   },
-  {
-    key: "geographic-tongue",
-    category: "Mouth Maps",
-    question:
-      "Migrating red patches on the tongue have the surprisingly cartographic name ____ tongue.",
-    truth: "geographic",
-    acceptedAliases: ["geographic", "geographic tongue"],
-    explanation:
-      "Geographic tongue is benign migratory glossitis with map-like erythematous patches.",
-    difficulty: 1,
-    isFinal: false,
-  },
+
   {
     key: "panda-sign",
-    category: "Radiology Zoo",
     question:
-      "Wilson disease can produce a midbrain MRI pattern nicknamed the face of the giant ____.",
-    truth: "panda",
-    acceptedAliases: ["panda", "giant panda", "face of the giant panda"],
+      "The 'face of the giant panda' sign is ____.",
+    truth: "a brain MRI pattern",
+    acceptedAliases: ["a brain mri pattern", "brain mri pattern", "mri pattern", "mri", "scan", "brain scan", "mri scan", "image", "imaging", "panda", "giant panda", "face of the giant panda"],
     explanation:
       "The face of the giant panda sign is a classic MRI description in Wilson disease.",
     difficulty: 2,
@@ -127,11 +75,10 @@ const seedPrompts = [
   },
   {
     key: "nutcracker",
-    category: "Vascular Kitchenware",
     question:
-      "Compression of the left renal vein between the aorta and SMA is called ____ syndrome.",
-    truth: "nutcracker",
-    acceptedAliases: ["nutcracker", "nutcracker syndrome"],
+      "Nutcracker syndrome is ____.",
+    truth: "a pinched kidney vein",
+    acceptedAliases: ["a pinched kidney vein", "pinched kidney vein", "compressed kidney vein", "compressed blood vessel", "squeezed blood vessel", "pinched blood vessel", "compressed", "squeezed", "pinched", "trapped", "nutcracker", "nutcracker syndrome"],
     explanation:
       "Nutcracker syndrome can cause hematuria and flank pain from left renal vein compression.",
     difficulty: 2,
@@ -139,11 +86,10 @@ const seedPrompts = [
   },
   {
     key: "exploding-head",
-    category: "Sleep Lab Disasters",
     question:
-      "A parasomnia where someone hears a sudden loud imaginary bang while falling asleep is ____ syndrome.",
-    truth: "exploding head",
-    acceptedAliases: ["exploding head", "exploding head syndrome"],
+      "Exploding head syndrome describes people who ____.",
+    truth: "hear loud bangs while falling asleep",
+    acceptedAliases: ["hear loud bangs while falling asleep", "hear loud bangs", "hear bangs", "hear explosions", "hear booms", "hear loud noises", "loud bangs", "bangs", "explosions", "explosion", "booms", "loud noises", "exploding head", "exploding head syndrome"],
     explanation:
       "Exploding head syndrome is benign but dramatic, involving perceived explosive noises during sleep transitions.",
     difficulty: 1,
@@ -151,11 +97,10 @@ const seedPrompts = [
   },
   {
     key: "stone-man",
-    category: "Genetics Boss Fights",
     question:
-      "Fibrodysplasia ossificans progressiva is nicknamed ____ syndrome because soft tissues turn into bone.",
-    truth: "stone man",
-    acceptedAliases: ["stone man", "stone man syndrome", "stoneman"],
+      "Stone man syndrome is ____.",
+    truth: "soft tissue turning into bone",
+    acceptedAliases: ["soft tissue turning into bone", "soft tissues turning into bone", "turning tissue into bone", "turning into bone", "extra bone", "new bone", "bone", "bones", "stone man", "stone man syndrome", "stoneman"],
     explanation:
       "Fibrodysplasia ossificans progressiva causes progressive heterotopic ossification after minor trauma.",
     difficulty: 2,
@@ -163,167 +108,362 @@ const seedPrompts = [
   },
   {
     key: "alice-wonderland",
-    category: "Neuro Fairytales",
     question:
-      "Migraine or epilepsy can make body parts or rooms feel huge or tiny, called Alice in ____ syndrome.",
-    truth: "Wonderland",
-    acceptedAliases: ["wonderland", "alice in wonderland", "alice in wonderland syndrome"],
+      "Alice in Wonderland syndrome is a disorder of ____.",
+    truth: "perception",
+    acceptedAliases: ["perception", "senses", "sense", "reality", "body image", "size", "scale"],
     explanation:
       "Alice in Wonderland syndrome involves distorted perception of body size, distance, or time.",
     difficulty: 1,
     isFinal: false,
   },
   {
-    key: "fish-odor",
-    category: "Biochemistry Smells Bad",
+    key: "bbb-syndrome",
     question:
-      "Trimethylaminuria is better known by the socially devastating name ____ odor syndrome.",
-    truth: "fish",
-    acceptedAliases: ["fish", "fish odor", "fish odour", "fish odor syndrome"],
+      "BBB syndrome is ____.",
+    truth: "a midline development disorder",
+    acceptedAliases: ["a midline development disorder", "midline development disorder", "midline birth defect disorder", "midline defects", "a genetic disorder", "genetic disorder", "opitz g bbb", "opitz g/bbb", "opitz syndrome"],
+    explanation:
+      "Opitz G/BBB syndrome is a rare genetic disorder affecting midline body structures, often including widely spaced eyes and airway, swallowing, or genital differences.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "fish-odor",
+    question:
+      "Fish odor syndrome is ____.",
+    truth: "a fishy body smell",
+    acceptedAliases: ["a fishy body smell", "fishy body smell", "fishy body odor", "fishy body odour", "fishy", "fish", "fish smell", "fish odor", "fish odour", "body odor", "body odour", "bad odor", "bad odour", "trimethylaminuria"],
     explanation:
       "Trimethylaminuria prevents normal trimethylamine breakdown, causing a fishy body odor.",
     difficulty: 1,
     isFinal: false,
   },
   {
-    key: "caput-medusae",
-    category: "Mythology Rounds",
-    question:
-      "Dilated abdominal wall veins from portal hypertension are called caput ____.",
-    truth: "medusae",
-    acceptedAliases: ["medusae", "caput medusae"],
-    explanation:
-      "Caput medusae means the head of Medusa, describing radiating abdominal veins.",
-    difficulty: 2,
-    isFinal: false,
-  },
-  {
-    key: "jumping-frenchmen",
-    category: "Startle Reflex Lore",
-    question:
-      "A rare exaggerated startle disorder was historically called Jumping Frenchmen of ____.",
-    truth: "Maine",
-    acceptedAliases: ["maine"],
-    explanation:
-      "Jumping Frenchmen of Maine described extreme startle responses among 19th-century lumberjacks.",
-    difficulty: 3,
-    isFinal: false,
-  },
-  {
-    key: "foreign-accent",
-    category: "Speech Plot Twists",
-    question:
-      "After stroke or trauma, some patients suddenly sound like they have a new accent: ____ accent syndrome.",
-    truth: "foreign",
-    acceptedAliases: ["foreign", "foreign accent", "foreign accent syndrome"],
-    explanation:
-      "Foreign accent syndrome is a motor speech disorder where articulation changes resemble another accent.",
-    difficulty: 1,
-    isFinal: false,
-  },
-  {
     key: "ondines-curse",
-    category: "Respiratory Folklore",
     question:
-      "Congenital central hypoventilation syndrome is also called ____'s curse.",
-    truth: "Ondine",
-    acceptedAliases: ["ondine", "ondine's curse", "ondines curse"],
+      "Ondine's curse is ____.",
+    truth: "forgetting to breathe during sleep",
+    acceptedAliases: ["forgetting to breathe during sleep", "forgetting to breathe", "not breathing during sleep", "failure to breathe during sleep", "breathe", "breath", "keep breathing", "breathe automatically", "automatic breathing", "ondine", "ondine's curse", "ondines curse"],
     explanation:
       "Ondine's curse describes failure of automatic breathing, especially during sleep.",
     difficulty: 3,
     isFinal: false,
   },
   {
-    key: "rabbit-fever",
-    category: "Zoonotic Petting Zoo",
+    key: "abderhalden-reaction",
     question:
-      "Tularemia has the deceptively cute nickname ____ fever.",
-    truth: "rabbit",
-    acceptedAliases: ["rabbit", "rabbit fever"],
+      "The Abderhalden reaction was ____.",
+    truth: "an old pregnancy test",
+    acceptedAliases: ["an old pregnancy test", "old pregnancy test", "obsolete pregnancy test", "pregnancy blood test", "blood test", "discredited pregnancy test", "abderhalden reaction"],
     explanation:
-      "Tularemia is a Francisella tularensis infection associated with rabbits, ticks, and ulceroglandular disease.",
-    difficulty: 2,
-    isFinal: false,
-  },
-  {
-    key: "throckmorton",
-    category: "Radiology Mischief",
-    question:
-      "The joke radiology sign where the penis points toward the pathology is the ____ sign.",
-    truth: "Throckmorton",
-    acceptedAliases: ["throckmorton", "throckmorton sign"],
-    explanation:
-      "Throckmorton's sign is a tongue-in-cheek radiology joke, not a serious diagnostic rule.",
+      "The Abderhalden reaction was an early, now-discredited blood test once proposed for pregnancy and other conditions.",
     difficulty: 3,
     isFinal: false,
   },
   {
-    key: "black-hairy-tongue",
-    category: "Forbidden Oral Exams",
+    key: "anton-syndrome",
     question:
-      "Elongated stained filiform papillae can give the diagnosis the charming name black ____ tongue.",
-    truth: "hairy",
-    acceptedAliases: ["hairy", "black hairy tongue"],
+      "Anton syndrome describes people who ____.",
+    truth: "are blind but deny it",
+    acceptedAliases: ["are blind but deny it", "blind but deny it", "deny being blind", "think they can see", "cannot see but think they can", "blindness denial", "anton syndrome"],
     explanation:
-      "Black hairy tongue is benign elongation and staining of filiform papillae.",
-    difficulty: 1,
-    isFinal: false,
-  },
-  {
-    key: "phaeochromocytoma-rule",
-    category: "Endocrine Casino",
-    question:
-      "The old teaching says pheochromocytomas follow a rule of ____.",
-    truth: "10s",
-    acceptedAliases: ["10s", "tens", "rule of 10s", "rule of tens"],
-    explanation:
-      "The classic rule of 10s describes rough pheochromocytoma patterns, though modern genetics has outgrown it.",
+      "Anton syndrome is cortical blindness with denial or unawareness of the blindness.",
     difficulty: 2,
     isFinal: false,
   },
   {
-    key: "muehrcke-lines",
-    category: "Nail Salon Pathology",
+    key: "bier-spots",
     question:
-      "Paired white transverse nail bands associated with hypoalbuminemia are called ____ lines.",
-    truth: "Muehrcke",
-    acceptedAliases: ["muehrcke", "muehrcke's", "muehrcke lines", "muehrcke's lines"],
+      "Bier spots are ____.",
+    truth: "pale spots on the skin",
+    acceptedAliases: ["pale spots on the skin", "pale skin spots", "white skin spots", "small pale spots", "skin spots", "bier spots"],
     explanation:
-      "Muehrcke lines are paired white nail bands classically associated with low albumin.",
+      "Bier spots are small pale macules, usually on the arms or legs, related to blood vessel tone.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "bielschowsky-test",
+    question:
+      "The Bielschowsky test is ____.",
+    truth: "a head tilt eye test",
+    acceptedAliases: ["a head tilt eye test", "head tilt eye test", "head tilt test", "eye muscle test", "double vision test", "trochlear nerve test", "bielschowsky test"],
+    explanation:
+      "The Bielschowsky head tilt test helps evaluate vertical double vision, especially superior oblique or trochlear nerve problems.",
     difficulty: 3,
     isFinal: false,
   },
   {
-    key: "lhermitte",
-    category: "Electric Neck Facts",
+    key: "dance-sign",
     question:
-      "A shock-like sensation down the spine when flexing the neck is ____ sign.",
-    truth: "Lhermitte",
-    acceptedAliases: ["lhermitte", "lhermitte's", "lhermitte sign", "lhermitte's sign"],
+      "Dance's sign is ____.",
+    truth: "an empty right lower belly",
+    acceptedAliases: ["an empty right lower belly", "empty right lower belly", "empty right lower abdomen", "empty right lower quadrant", "missing bowel feeling", "intussusception sign", "dance sign", "dance's sign"],
     explanation:
-      "Lhermitte sign can occur with cervical cord demyelination or other dorsal column irritation.",
+      "Dance's sign is emptiness in the right lower abdomen, classically described with intussusception.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "fahr-disease",
+    question:
+      "Fahr disease is ____.",
+    truth: "calcium buildup in the brain",
+    acceptedAliases: ["calcium buildup in the brain", "brain calcium buildup", "brain calcification", "calcified brain areas", "basal ganglia calcification", "fahr disease"],
+    explanation:
+      "Fahr disease involves abnormal calcification in deep brain structures such as the basal ganglia.",
     difficulty: 2,
     isFinal: false,
   },
   {
-    key: "final-dancing-plague",
-    category: "Final Fibbage: Medical History Is Unwell",
+    key: "faget-sign",
     question:
-      "In 1518, a strange outbreak in Strasbourg became famous as the dancing ____.",
-    truth: "plague",
-    acceptedAliases: ["plague", "dancing plague", "dancing plague of 1518"],
+      "Faget sign is ____.",
+    truth: "fever with a slow pulse",
+    acceptedAliases: ["fever with a slow pulse", "slow pulse with fever", "relative bradycardia", "low heart rate with fever", "faget sign"],
     explanation:
-      "The Dancing Plague of 1518 was a bizarre episode of mass dancing in Strasbourg with debated causes.",
+      "Faget sign means relative bradycardia: the pulse is slower than expected for the degree of fever.",
     difficulty: 2,
-    isFinal: true,
+    isFinal: false,
+  },
+  {
+    key: "fitz-hugh-curtis",
+    question:
+      "Fitz-Hugh-Curtis syndrome is ____.",
+    truth: "a pelvic infection irritating the liver",
+    acceptedAliases: ["a pelvic infection irritating the liver", "pelvic infection irritating the liver", "infection around the liver", "liver capsule inflammation", "violin string adhesions", "fitz hugh curtis", "fitz-hugh-curtis"],
+    explanation:
+      "Fitz-Hugh-Curtis syndrome is inflammation around the liver capsule from pelvic inflammatory disease.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "forchheimer-spots",
+    question:
+      "Forchheimer spots are ____.",
+    truth: "red spots in the mouth",
+    acceptedAliases: ["red spots in the mouth", "mouth spots", "red mouth spots", "spots on the soft palate", "palate spots", "forchheimer spots"],
+    explanation:
+      "Forchheimer spots are small red spots on the soft palate, classically associated with rubella.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "hutchinson-triad",
+    question:
+      "Hutchinson's triad is ____.",
+    truth: "three signs of congenital syphilis",
+    acceptedAliases: ["three signs of congenital syphilis", "signs of congenital syphilis", "congenital syphilis signs", "syphilis signs in babies", "teeth deafness and eye inflammation", "hutchinson triad", "hutchinson's triad"],
+    explanation:
+      "Hutchinson's triad classically includes notched teeth, interstitial keratitis, and deafness from congenital syphilis.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "koebner-phenomenon",
+    question:
+      "The Koebner phenomenon is ____.",
+    truth: "rashes appearing where skin is scratched",
+    acceptedAliases: ["rashes appearing where skin is scratched", "rash where skin is scratched", "skin lesions after scratches", "psoriasis after trauma", "new lesions after skin injury", "koebner phenomenon"],
+    explanation:
+      "The Koebner phenomenon is new skin disease appearing at sites of skin trauma, such as scratches.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "madelung-deformity",
+    question:
+      "Madelung deformity is ____.",
+    truth: "a crooked wrist",
+    acceptedAliases: ["a crooked wrist", "crooked wrist", "wrist deformity", "curved wrist", "distal radius deformity", "madelung deformity"],
+    explanation:
+      "Madelung deformity is a wrist deformity caused by abnormal growth of the distal radius.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "uhl-anomaly",
+    question:
+      "Uhl anomaly is ____.",
+    truth: "a paper-thin right heart wall",
+    acceptedAliases: ["a paper thin right heart wall", "paper thin right heart wall", "thin right heart wall", "right ventricle without muscle", "parchment heart", "uhl anomaly"],
+    explanation:
+      "Uhl anomaly is a rare condition where the right ventricle has little or no muscular wall.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "zellweger-syndrome",
+    question:
+      "Zellweger syndrome is ____.",
+    truth: "a severe peroxisome disorder",
+    acceptedAliases: ["a severe peroxisome disorder", "severe peroxisome disorder", "peroxisome disorder", "peroxisomal disorder", "baby brain and liver disorder", "zellweger syndrome"],
+    explanation:
+      "Zellweger syndrome is a severe inherited peroxisome biogenesis disorder affecting the brain, liver, and other organs.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "zinner-syndrome",
+    question:
+      "Zinner syndrome is ____.",
+    truth: "a missing kidney with a seminal vesicle cyst",
+    acceptedAliases: ["a missing kidney with a seminal vesicle cyst", "missing kidney with a seminal vesicle cyst", "one missing kidney and seminal vesicle cyst", "seminal vesicle cyst", "male reproductive tract cyst", "zinner syndrome"],
+    explanation:
+      "Zinner syndrome classically combines a seminal vesicle cyst, ejaculatory duct obstruction, and absence of the kidney on the same side.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "zona-pellucida-dysfunction",
+    question:
+      "Zona pellucida dysfunction is ____.",
+    truth: "an egg shell problem",
+    acceptedAliases: ["an egg shell problem", "egg shell problem", "egg coating problem", "egg outer layer problem", "fertility problem", "infertility problem", "zona pellucida dysfunction"],
+    explanation:
+      "The zona pellucida is the outer coating of an egg cell; dysfunction can interfere with fertilization or embryo development.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "hirayama-disease",
+    question:
+      "Hirayama disease is ____.",
+    truth: "teenage hand wasting",
+    acceptedAliases: ["teenage hand wasting", "hand wasting", "hand and forearm wasting", "weak hands in young men", "juvenile muscular atrophy", "hirayama disease"],
+    explanation:
+      "Hirayama disease is a cervical cord disorder that typically causes hand and forearm weakness or wasting in adolescents and young adults.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "fukuyama-dystrophy",
+    question:
+      "Fukuyama dystrophy is ____.",
+    truth: "a childhood muscle disease",
+    acceptedAliases: ["a childhood muscle disease", "childhood muscle disease", "congenital muscular dystrophy", "muscular dystrophy", "muscle disease", "fukuyama dystrophy"],
+    explanation:
+      "Fukuyama congenital muscular dystrophy is an inherited muscle disease often involving the brain and eyes.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "kearns-sayre",
+    question:
+      "Kearns-Sayre syndrome is ____.",
+    truth: "a mitochondrial eye and heart disorder",
+    acceptedAliases: ["a mitochondrial eye and heart disorder", "mitochondrial eye and heart disorder", "mitochondrial disorder", "eye and heart disorder", "eye muscle and heart block disorder", "kearns sayre", "kearns-sayre"],
+    explanation:
+      "Kearns-Sayre syndrome is a mitochondrial disorder with eye movement problems, retinal changes, and possible heart conduction disease.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "parry-romberg",
+    question:
+      "Parry-Romberg syndrome is ____.",
+    truth: "one side of the face shrinking",
+    acceptedAliases: ["one side of the face shrinking", "half the face shrinking", "one sided facial wasting", "facial wasting", "progressive hemifacial atrophy", "parry romberg", "parry-romberg"],
+    explanation:
+      "Parry-Romberg syndrome causes progressive wasting or shrinkage of one side of the face.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "susac-syndrome",
+    question:
+      "Susac syndrome is ____.",
+    truth: "attacks on the brain eyes and ears",
+    acceptedAliases: ["attacks on the brain eyes and ears", "brain eyes and ears", "brain eye and ear disease", "brain eye and ear attacks", "autoimmune blood vessel disease", "susac syndrome"],
+    explanation:
+      "Susac syndrome is a rare autoimmune disease affecting small blood vessels in the brain, retina, and inner ear.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "devic-disease",
+    question:
+      "Devic disease is ____.",
+    truth: "optic nerve and spinal cord inflammation",
+    acceptedAliases: ["optic nerve and spinal cord inflammation", "eye nerve and spinal cord inflammation", "optic nerve inflammation", "spinal cord inflammation", "neuromyelitis optica", "nmo", "devic disease"],
+    explanation:
+      "Devic disease, or neuromyelitis optica, causes inflammatory attacks of the optic nerves and spinal cord.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "meigs-syndrome",
+    question:
+      "Meigs syndrome is ____.",
+    truth: "an ovarian tumor with fluid buildup",
+    acceptedAliases: ["an ovarian tumor with fluid buildup", "ovarian tumor with fluid buildup", "ovarian tumor with ascites", "ovarian fibroma with fluid", "fluid around the belly and lungs", "meigs syndrome"],
+    explanation:
+      "Meigs syndrome is an ovarian fibroma with ascites and pleural effusion that resolves after tumor removal.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "fothergill-disease",
+    question:
+      "Fothergill disease is ____.",
+    truth: "severe face pain",
+    acceptedAliases: ["severe face pain", "face pain", "facial pain", "trigeminal neuralgia", "electric face pain", "fothergill disease"],
+    explanation:
+      "Fothergill disease is an older name for trigeminal neuralgia, which causes sudden severe facial pain.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "mondor-disease",
+    question:
+      "Mondor disease is ____.",
+    truth: "a cord-like clotted vein",
+    acceptedAliases: ["a cord like clotted vein", "cord like clotted vein", "clotted vein", "clotted breast vein", "superficial vein clot", "mondor disease"],
+    explanation:
+      "Mondor disease is superficial thrombophlebitis, often felt as a tender cord-like vein on the chest wall or breast.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "kienbock-disease",
+    question:
+      "Kienbock disease is ____.",
+    truth: "a wrist bone losing blood supply",
+    acceptedAliases: ["a wrist bone losing blood supply", "wrist bone losing blood supply", "dead wrist bone", "lunate bone dying", "lunate avascular necrosis", "kienbock disease"],
+    explanation:
+      "Kienbock disease is avascular necrosis of the lunate, a small wrist bone.",
+    difficulty: 2,
+    isFinal: false,
+  },
+  {
+    key: "foveille-syndrome",
+    question:
+      "Foveille syndrome is ____.",
+    truth: "a brainstem stroke pattern",
+    acceptedAliases: ["a brainstem stroke pattern", "brainstem stroke pattern", "pontine stroke pattern", "brainstem syndrome", "eye face and body weakness", "foveille syndrome"],
+    explanation:
+      "Foveille syndrome is a pontine brainstem syndrome affecting eye movement, the face, and the opposite side of the body.",
+    difficulty: 3,
+    isFinal: false,
+  },
+  {
+    key: "millard-gubler",
+    question:
+      "Millard-Gubler syndrome is ____.",
+    truth: "crossed face and body weakness",
+    acceptedAliases: ["crossed face and body weakness", "face and opposite body weakness", "facial palsy and opposite weakness", "brainstem stroke pattern", "pontine stroke pattern", "millard gubler", "millard-gubler"],
+    explanation:
+      "Millard-Gubler syndrome is a ventral pontine syndrome with facial weakness on one side and limb weakness on the opposite side.",
+    difficulty: 3,
+    isFinal: false,
   },
   {
     key: "final-tarrare",
-    category: "Final Fibbage: Human Body Horror",
     question:
-      "An 18th-century French showman famous for pathological hunger and eating almost anything was named ____.",
-    truth: "Tarrare",
-    acceptedAliases: ["tarrare"],
+      "Tarrare was an 18th-century French showman famous for an almost unbelievable ____.",
+    truth: "appetite",
+    acceptedAliases: ["appetite", "hunger", "eating", "overeating", "constant hunger", "pathological hunger", "polyphagia", "tarrare"],
     explanation:
       "Tarrare is a legendary historical case of extreme polyphagia and profoundly unsettling eating behavior.",
     difficulty: 3,
@@ -331,11 +471,10 @@ const seedPrompts = [
   },
   {
     key: "final-bathory",
-    category: "Final Fibbage: Eponyms From Nightmares",
     question:
-      "The severe inherited blistering disease epidermolysis bullosa has a dramatic nickname: ____ children.",
-    truth: "butterfly",
-    acceptedAliases: ["butterfly", "butterfly children"],
+      "In a surprisingly poetic medical nickname, 'butterfly children' are kids whose ____.",
+    truth: "fragile skin",
+    acceptedAliases: ["children with fragile skin", "kids with fragile skin", "people with fragile skin", "fragile skin", "fragile skin disease", "blistering disease", "epidermolysis bullosa", "eb"],
     explanation:
       "Children with epidermolysis bullosa are sometimes called butterfly children because their skin is fragile like wings.",
     difficulty: 2,
@@ -475,7 +614,7 @@ async function ensurePromptDocs(ctx: MutationCtx) {
       .unique();
 
     if (existing) {
-      await ctx.db.patch(existing._id, prompt);
+      await ctx.db.replace("prompts", existing._id, prompt);
       promptIds.push(existing._id);
     } else {
       promptIds.push(await ctx.db.insert("prompts", prompt));
@@ -519,7 +658,6 @@ function publicPrompt(prompt: Doc<"prompts"> | null, showTruth: boolean) {
 
   return {
     _id: prompt._id,
-    category: prompt.category,
     question: prompt.question,
     truth: showTruth ? prompt.truth : null,
     explanation: showTruth ? prompt.explanation : null,

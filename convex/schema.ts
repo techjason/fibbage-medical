@@ -38,7 +38,6 @@ export default defineSchema({
 
   prompts: defineTable({
     key: v.string(),
-    category: v.string(),
     question: v.string(),
     truth: v.string(),
     acceptedAliases: v.array(v.string()),
