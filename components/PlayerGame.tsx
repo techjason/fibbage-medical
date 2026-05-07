@@ -21,7 +21,7 @@ function makePlayerId() {
 
 function PlayerShell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="min-h-screen bg-[radial-gradient(circle_at_top,_#155e75,_transparent_35%),linear-gradient(160deg,_#020617,_#111827_55%,_#312e81)] px-4 py-5 text-white">
+    <main className="showtime-bg game-shell min-h-screen px-4 py-5 text-[var(--ink)]">
       <div className="mx-auto max-w-md">{children}</div>
     </main>
   );
@@ -33,21 +33,21 @@ function ScoreStrip({ state }: { state: PlayerState }) {
   }
 
   return (
-    <div className="mb-5 rounded-3xl border border-white/10 bg-white/10 p-4">
+    <div className="phone-card mb-5 rounded-[2rem] p-4">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-200">
+          <p className="text-xs font-black uppercase tracking-[0.3em] text-[var(--hot-green-dark)]">
             {state.player.name}
           </p>
-          <p className="text-sm text-slate-300">
+          <p className="text-sm font-extrabold text-[#5c3b00]">
             Round {state.game.roundNumber} · {state.game.promptIndex + 1}/
             {state.game.totalPrompts}
           </p>
         </div>
-        <p className="text-3xl font-black text-fuchsia-200">{state.player.score}</p>
+        <p className="display-font text-3xl text-[var(--hot-green-dark)]">{state.player.score}</p>
       </div>
       {state.player.isSpectator ? (
-        <p className="mt-3 rounded-2xl bg-amber-300/20 px-3 py-2 text-sm font-semibold text-amber-100">
+        <p className="mt-3 rounded-2xl bg-[#241805] px-3 py-2 text-sm font-black text-yellow-100">
           You joined after the game started, so you are watching this one.
         </p>
       ) : null}
@@ -128,9 +128,11 @@ export function PlayerGame() {
   if (!gameId) {
     return (
       <PlayerShell>
-        <div className="rounded-3xl border border-white/10 bg-white/10 p-6">
-          <h1 className="text-3xl font-black">Missing game link</h1>
-          <p className="mt-3 text-slate-200">Scan the QR code on the host screen to join.</p>
+        <div className="phone-card mt-20 rounded-[2rem] p-6">
+          <h1 className="display-font text-3xl">Missing game link</h1>
+          <p className="mt-3 text-lg font-extrabold text-[#5c3b00]">
+            Scan the QR code on the host screen to join.
+          </p>
         </div>
       </PlayerShell>
     );
@@ -139,7 +141,7 @@ export function PlayerGame() {
   if (!clientPlayerId || !state) {
     return (
       <PlayerShell>
-        <p className="rounded-3xl bg-white/10 p-6 text-center text-xl font-bold">
+        <p className="phone-card display-font mt-20 rounded-[2rem] p-6 text-center text-xl">
           Loading game...
         </p>
       </PlayerShell>
@@ -150,26 +152,28 @@ export function PlayerGame() {
     return (
       <PlayerShell>
         <form
-          className="mt-16 rounded-[2rem] border border-white/10 bg-white/10 p-6 shadow-2xl"
+          className="phone-card mt-16 rounded-[2rem] p-6"
           onSubmit={handleJoin}
         >
-          <p className="text-sm font-bold uppercase tracking-[0.35em] text-cyan-200">
+          <p className="text-sm font-black uppercase tracking-[0.35em] text-[var(--hot-green-dark)]">
             Medical Fibbage
           </p>
-          <h1 className="mt-4 text-4xl font-black">Join the game</h1>
-          <label className="mt-8 block text-sm font-bold uppercase tracking-widest text-slate-300">
+          <h1 className="display-font mt-4 text-4xl leading-none">Join the game</h1>
+          <label className="mt-8 block text-sm font-black uppercase tracking-widest text-[#5c3b00]">
             Display name
             <input
-              className="mt-3 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-4 text-xl font-bold text-white outline-none ring-cyan-300 transition focus:ring-4"
+              className="mt-3 w-full rounded-2xl border-4 border-[#4a2f00] bg-white px-4 py-4 text-xl font-black text-[var(--ink)] outline-none transition focus:ring-4 focus:ring-[var(--hot-green)]"
               maxLength={24}
               onChange={(event) => setName(event.target.value)}
               placeholder="Dr. Birthday"
               value={name}
             />
           </label>
-          {error ? <p className="mt-4 rounded-2xl bg-red-500/20 p-3 text-red-100">{error}</p> : null}
+          {error ? (
+            <p className="mt-4 rounded-2xl bg-red-700 p-3 font-black text-white">{error}</p>
+          ) : null}
           <button
-            className="mt-6 w-full rounded-full bg-cyan-300 px-6 py-4 text-xl font-black text-slate-950"
+            className="game-button mt-6 w-full rounded-full px-6 py-4 text-xl font-black tracking-widest"
             type="submit"
           >
             Join
@@ -183,15 +187,20 @@ export function PlayerGame() {
     <PlayerShell>
       <ScoreStrip state={state} />
 
-      {error ? <p className="mb-4 rounded-2xl bg-red-500/20 p-3 text-red-100">{error}</p> : null}
+      {error ? <p className="mb-4 rounded-2xl bg-red-700 p-3 font-black text-white">{error}</p> : null}
 
       {state.game.phase === "lobby" ? (
-        <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
-          <h1 className="text-4xl font-black">You&apos;re in.</h1>
-          <p className="mt-3 text-slate-200">Watch the big screen. The host will start soon.</p>
+        <div className="phone-card rounded-[2rem] p-6">
+          <h1 className="display-font text-4xl">You&apos;re in.</h1>
+          <p className="mt-3 text-lg font-extrabold text-[#5c3b00]">
+            Watch the big screen. The host will start soon.
+          </p>
           <div className="mt-6 grid gap-2">
             {state.players.map((player) => (
-              <div className="rounded-2xl bg-black/20 px-4 py-3 font-bold" key={player._id}>
+              <div
+                className="rounded-2xl border-2 border-[#4a2f00] bg-white px-4 py-3 font-black uppercase tracking-tight shadow-[0_4px_0_#c98716]"
+                key={player._id}
+              >
                 {player.name}
               </div>
             ))}
@@ -201,25 +210,25 @@ export function PlayerGame() {
 
       {state.game.phase === "submitting" && state.prompt ? (
         <form
-          className="rounded-[2rem] border border-white/10 bg-white/10 p-6"
+          className="phone-card rounded-[2rem] p-6"
           onSubmit={handleSubmitLie}
         >
-          <h1 className="text-3xl font-black leading-tight">{state.prompt.question}</h1>
+          <h1 className="display-font text-2xl leading-tight">{state.prompt.question}</h1>
           {state.hasSubmitted ? (
-            <div className="mt-6 rounded-2xl bg-emerald-300/20 p-4 text-emerald-100">
+            <div className="phase-ribbon mt-6 rounded-2xl p-4">
               Lie submitted: <span className="font-black">{state.submittedText}</span>
             </div>
           ) : (
             <>
               <textarea
-                className="mt-6 min-h-32 w-full rounded-2xl border border-white/10 bg-black/30 px-4 py-4 text-xl font-bold text-white outline-none ring-cyan-300 transition focus:ring-4"
+                className="mt-6 min-h-32 w-full rounded-2xl border-4 border-[#4a2f00] bg-white px-4 py-4 text-xl font-black text-[var(--ink)] outline-none transition focus:ring-4 focus:ring-[var(--hot-green)]"
                 maxLength={80}
                 onChange={(event) => setLie(event.target.value)}
                 placeholder="Make up a plausible medical lie..."
                 value={lie}
               />
               <button
-                className="mt-5 w-full rounded-full bg-fuchsia-300 px-6 py-4 text-xl font-black text-slate-950"
+                className="game-button mt-5 w-full rounded-full px-6 py-4 text-xl font-black tracking-widest"
                 type="submit"
               >
                 Submit Lie
@@ -230,16 +239,16 @@ export function PlayerGame() {
       ) : null}
 
       {state.game.phase === "voting" ? (
-        <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
-          <h1 className="text-3xl font-black">Pick the truth.</h1>
+        <div className="phone-card rounded-[2rem] p-6">
+          <h1 className="display-font text-3xl">Pick the truth.</h1>
           <div className="mt-5 grid gap-3">
             {state.choices.map((choice) => (
               <button
-                className={`rounded-2xl border px-4 py-4 text-left text-xl font-black transition ${
+                className={`answer-tile rounded-2xl px-4 py-4 text-left text-xl font-black uppercase tracking-tight ${
                   state.votedChoiceId === choice._id
-                    ? "border-cyan-200 bg-cyan-300 text-slate-950"
-                    : "border-white/10 bg-black/25"
-                } ${choice.isOwnLie ? "opacity-40" : ""}`}
+                    ? "outline outline-4 outline-[var(--hot-green)]"
+                    : ""
+                } ${choice.isOwnLie ? "opacity-45 grayscale" : ""}`}
                 disabled={choice.isOwnLie}
                 key={choice._id}
                 onClick={() => handleVote(choice._id)}
@@ -247,7 +256,7 @@ export function PlayerGame() {
               >
                 {choice.text}
                 {choice.isOwnLie ? (
-                  <span className="mt-1 block text-sm font-bold uppercase tracking-widest">
+                  <span className="mt-1 block text-sm font-black uppercase tracking-widest">
                     Your lie
                   </span>
                 ) : null}
@@ -258,34 +267,36 @@ export function PlayerGame() {
       ) : null}
 
       {(state.game.phase === "reveal" || state.game.phase === "leaderboard") ? (
-        <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
-          <h1 className="text-3xl font-black">Reveal time.</h1>
+        <div className="phone-card rounded-[2rem] p-6">
+          <h1 className="display-font text-3xl">Reveal time.</h1>
           {state.prompt?.truth ? (
-            <div className="mt-5 rounded-2xl bg-emerald-300 p-4 text-slate-950">
-              <p className="text-sm font-black uppercase tracking-widest">Truth</p>
-              <p className="text-3xl font-black">{state.prompt.truth}</p>
-              <p className="mt-2 font-semibold">{state.prompt.explanation}</p>
+            <div className="phase-ribbon mt-5 rounded-2xl p-4">
+              <p className="text-sm font-black uppercase tracking-widest text-green-50">Truth</p>
+              <p className="display-font text-3xl">{state.prompt.truth}</p>
+              <p className="mt-2 font-black text-green-50">{state.prompt.explanation}</p>
             </div>
           ) : null}
-          <p className="mt-5 text-slate-200">Watch the host screen for who fooled whom.</p>
+          <p className="mt-5 font-extrabold text-[#5c3b00]">
+            Watch the host screen for who fooled whom.
+          </p>
         </div>
       ) : null}
 
       {state.game.phase === "gameOver" ? (
-        <div className="rounded-[2rem] border border-white/10 bg-white/10 p-6">
-          <h1 className="text-4xl font-black">Game over.</h1>
+        <div className="phone-card rounded-[2rem] p-6">
+          <h1 className="display-font text-4xl">Game over.</h1>
           <div className="mt-6 grid gap-3">
             {[...state.players]
               .sort((a, b) => b.score - a.score)
               .map((player, index) => (
                 <div
-                  className="flex items-center justify-between rounded-2xl bg-black/20 px-4 py-3"
+                  className="answer-tile flex items-center justify-between rounded-2xl px-4 py-3"
                   key={player._id}
                 >
-                  <span className="font-bold">
+                  <span className="font-black uppercase tracking-tight">
                     {index + 1}. {player.name}
                   </span>
-                  <span className="font-black text-cyan-200">{player.score}</span>
+                  <span className="display-font text-[var(--hot-green-dark)]">{player.score}</span>
                 </div>
               ))}
           </div>
